@@ -43,8 +43,10 @@ input  = "BlackShark"     # omit to leave this side alone; list = fallbacks
 ```
 
 Device names: `audio-switcher.py --list`. HDMI/DP outputs carry the monitor's name (EDID, e.g.
-`Odyssey G95NC`) when a monitor with speakers is connected — match on that, not on "HDMI 1",
-because port numbers can shift with docks/MST.
+`Odyssey G95NC`) when a monitor with speakers is connected — match on that first, because port
+numbers can shift with docks/MST. PipeWire sometimes keeps the generic name ("HDMI 1") after
+suspend/replug even though the kernel knows the monitor (seen 2026-12-03), so add the port name as
+a fallback: `output = ["Odyssey G95NC", "HDMI 1"]`.
 
 ## 3. Keep awake (headset auto-off fix)
 

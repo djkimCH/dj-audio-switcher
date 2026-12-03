@@ -16,7 +16,7 @@
 
 [[preset]]
 name   = "Display speakers + Webcam mic"
-output = "Odyssey G95NC"
+output = ["Odyssey G95NC", "HDMI 1"]   # PipeWire may show only "HDMI 1" after suspend
 input  = "C920"
 
 [[preset]]
